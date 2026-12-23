@@ -13,12 +13,12 @@ while (true)
 
 async Task HandleClientAsync(Socket client)
 {
+    byte[] buffer = new byte[1024];
     while (client.Connected)
     {
-        byte[] buffer = new byte[1024];
         int bytesRead = client.Receive(buffer);
 
-        if (bytesRead ==  0) break;
+        if (bytesRead == 0) break;
 
         await client.SendAsync(Encoding.UTF8.GetBytes("+PONG\r\n"));
 
