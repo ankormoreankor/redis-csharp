@@ -8,7 +8,7 @@ server.Start();
 while (true)
 {
     var client = await server.AcceptSocketAsync();
-    await HandleClientAsync(client);
+    _ = HandleClientAsync(client);
 }
 
 async Task HandleClientAsync(Socket client)
