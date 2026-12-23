@@ -5,14 +5,24 @@ using System.Text;
 TcpListener server = new TcpListener(IPAddress.Any, 6379);
 server.Start();
 
-Socket client = server.AcceptSocket();
-
-byte[] buffer = new byte[1024];
 while (true)
 {
-    int bytesRead = client.Receive(buffer);
-    if (bytesRead == 0) break;
-
-    client.Send(Encoding.UTF8.GetBytes("+PONG\r\n"));
+    var client = await server.AcceptSocketAsync();
+    await HandleClientAsync(client);
 }
+
+async Task HandleClientAsync(Socket client)
+{
+    while (client.Connected)
+    {
+        byte[] buffer = new byte[1024];
+        int bytesRead = client.Receive(buffer);
+
+        if (bytesRead <= 0) continue;
+
+        await client.SendAsync(Encoding.UTF8.GetBytes("+PONG\r\n"));
+
+    }
+}
+
 
