@@ -18,7 +18,7 @@ async Task HandleClientAsync(Socket client)
         byte[] buffer = new byte[1024];
         int bytesRead = await client.ReceiveAsync(buffer);
 
-        if (bytesRead <= 0) continue;
+        if (bytesRead == 0) break;
 
         await client.SendAsync(Encoding.UTF8.GetBytes("+PONG\r\n"));
 
