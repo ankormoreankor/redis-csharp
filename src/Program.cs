@@ -23,6 +23,9 @@ async Task HandleClientAsync(Socket client)
         await client.SendAsync(Encoding.UTF8.GetBytes("+PONG\r\n"));
 
     }
+
+    client.Shutdown(SocketShutdown.Both);
+    client.Close();
 }
 
 
